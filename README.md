@@ -1,138 +1,301 @@
-Aufbau eFußgängerzone
-============================
+[README (1).md](https://github.com/user-attachments/files/36014150/README.1.md)
+# eFußgängerZone – Digital Shopping District
 
-*Hinweis für Studenten:* Teile dieser Dokumentation ergeben sich erst durch Wissen der späteren
-Vorlesungsveranstaltungen. Fortgeschrittene Themen aus dem Teil Software Architektur werden in der Vorlesung nur am
-Rande behandelt. Lassen Sie sich nicht entmutigen, wenn Sie dieser Dokumentation nicht beim ersten Lesen folgen können.
+![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?logo=springboot&logoColor=white) ![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apachemaven&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-232F3E?logo=amazonwebservices&logoColor=white) ![GitLab CI/CD](https://img.shields.io/badge/GitLab%20CI%2FCD-FC6D26?logo=gitlab&logoColor=white)
 
-Dieses Dokument beschreibt den Aufbau des Software Projekts _eFusgängerzone_.
-Es dient dem Zweck eines tieferen Verständnisses des Aufbaus des Projekts und ist gleichzeitig eine Richtschnur für die
-Erweiterung des Projekts.
+## Overview
 
-## Überblick über die Dateien und Ordner
+**eFußgängerZone** is a Java-based web application that brings the concept of a physical pedestrian shopping district into a digital environment. It connects customers with local shops through a searchable directory, configurable shop profiles, appointment scheduling and video-messaging contact options.
 
-Das Projekt hat grob skizziert folgenden Datei Aufbau:
+The platform provides shop owners with a dedicated management dashboard for maintaining their shop information, managing availability and appointments, and reviewing business analytics. Its architecture separates business logic from web presentation and technical infrastructure, while a container-based CI/CD pipeline supports automated delivery to AWS.
 
+## Table of Contents
+
+- [Project objectives](#project-objectives)
+- [Key features](#key-features)
+- [User workflows](#user-workflows)
+- [Technology stack](#technology-stack)
+- [Software architecture](#software-architecture)
+- [Project structure](#project-structure)
+- [DevOps and cloud deployment](#devops-and-cloud-deployment)
+- [Getting started](#getting-started)
+- [Testing and build](#testing-and-build)
+- [Extensibility](#extensibility)
+- [Contributors](#contributors)
+
+## Project objectives
+
+- Make local shops discoverable through a centralized digital directory.
+- Simplify communication between customers and shop owners through configurable messenger options.
+- Enable appointment booking based on shop availability and appointment duration.
+- Give owners a central interface for managing shop settings, bookings and profile information.
+- Maintain a modular codebase through separation of concerns and framework-independent business logic.
+- Support repeatable builds, automated testing and container-based cloud deployment.
+
+## Key features
+
+| Module | Documented capabilities |
+| --- | --- |
+| Shop discovery | Search shops, filter by categories or tags, view shop details, opening hours and available services. |
+| User management | Owner registration, authentication, password validation and profile management. |
+| Shop management | Shop registration and CRUD operations, descriptions, tags, opening hours and communication settings. |
+| Appointment scheduling | Select date and time, manage availability, configure appointment duration and complete bookings. |
+| Owner dashboard | Manage appointments and shop settings; filter appointments by past, today and upcoming. |
+| Messenger integration | Configure and select communication channels such as Zoom, WhatsApp and Skype; Telegram is also shown in the appointment demonstration. |
+| Reporting and analytics | Performance indicators, customer analytics and appointment trends are part of the documented demonstration scope. |
+| DevOps | Docker containerization, GitLab CI/CD, Amazon ECR and AWS deployment. |
+
+### Shop discovery and management
+
+Customers can browse a list of shops, search for relevant businesses and use tags to narrow down results. Individual shop details provide information about the business, its opening hours and communication services.
+
+Shop owners can register and maintain their shop profiles, including the shop name, description, tags, available communication channels, bookable weekdays, time ranges and appointment duration in minutes.
+
+### Appointment booking and availability
+
+The booking workflow connects the customer's preferred appointment time with the shop's configured availability. The documented functionality includes real-time booking and availability management, duration-based scheduling and appointment filtering.
+
+The owner interface displays appointments with the date, time, customer and contact information, alongside an appointment removal control. Owners can filter the list to focus on previous, current-day or upcoming appointments.
+
+### Authentication and owner dashboard
+
+The application includes an owner registration and login workflow, password validation and user profile management. The dashboard centralizes shop configuration and appointments. Reporting and analytics are described in the project demonstration; the precise metric definitions and implementation are not established by the available documentation.
+
+### Video-messenger integration
+
+The platform lets shops specify supported communication channels and customers select a messenger when booking. The documented integration concerns contact and booking workflows; it does not establish that the application hosts its own video calls or implements native messenger APIs.
+
+## User workflows
+
+### Customer journey
+
+```mermaid
+flowchart TD
+    A[Browse shop directory] --> B[Search or filter by tags]
+    B --> C[View shop details and services]
+    C --> D[Select available date and time]
+    D --> E[Choose communication channel]
+    E --> F[Complete appointment booking]
 ```
+
+### Shop owner journey
+
+```mermaid
+flowchart TD
+    A[Register or sign in] --> B[Owner dashboard]
+    B --> C[Manage shop information]
+    B --> D[Configure opening hours and availability]
+    B --> E[Review and filter appointments]
+    B --> F[Manage profile]
+    B --> G[Review documented analytics]
+```
+
+## Technology stack
+
+| Area | Technology |
+| --- | --- |
+| Programming language | Java |
+| Backend | Spring Boot |
+| Web presentation | Spring MVC, Mustache templates, HTML, CSS |
+| Build and dependency management | Apache Maven, Maven Wrapper |
+| Configuration | YAML, Spring profiles |
+| Architecture | Hexagonal Architecture (Ports and Adapters), MVC, DTOs |
+| Design documentation | UML / PlantUML diagrams |
+| Containerization | Docker |
+| Continuous integration and delivery | GitLab CI/CD |
+| Container registry | Amazon Elastic Container Registry (ECR) |
+| Cloud deployment | AWS / App Runner (as documented in the project presentation) |
+| Version control | Git |
+
+**Java compatibility:** The project presentation lists Java 19, whereas the technical setup documentation specifies Java 21. Check the Java version configured in `pom.xml` before building; the local setup below follows the documented Java 21 configuration.
+
+## Software architecture
+
+The application follows **Hexagonal Architecture**, also known as Ports and Adapters. The domain forms the application core, while web presentation and technical implementations are kept in separate adapter packages.
+
+```mermaid
+flowchart TB
+    Browser[Web browser] --> Views
+    subgraph Inbound[Inbound adapter]
+        Views[Views: MVC controllers, DTOs, Mustache]
+    end
+    subgraph Core[Application core]
+        UseCases[Domain use cases]
+        Models[Domain models]
+        Ports[Domain interfaces / ports]
+        UseCases --> Models
+        UseCases --> Ports
+    end
+    Views --> UseCases
+    subgraph Outbound[Technical adapters]
+        Adapters[Repository and service implementations]
+    end
+    Adapters -. implements .-> Ports
+    Adapters --> Infra[Persistence and external services]
+```
+
+### Domain layer
+
+The `domain` package contains the core business rules and abstractions. It is designed to avoid dependencies on technical frameworks.
+
+- `domain/model`: domain entities and value objects, such as shops, owners and appointments.
+- `domain/usecase`: business processes, such as registration and appointment booking; depends on domain models and domain abstractions rather than concrete infrastructure.
+
+### Adapter layer
+
+The `adapter` package provides concrete implementations of domain interfaces. Its responsibilities include repository implementations, persistence, technical service integrations and authentication-related components such as password validators. Different implementations can be introduced behind the same domain interfaces without redesigning business rules.
+
+### Views layer
+
+The `views` package handles web interaction using MVC controllers, data transfer objects and server-side rendering. Controllers coordinate application use cases, DTOs prepare presentation data, and Mustache templates render HTML responses. CSS and images are served as static resources.
+
+### Architectural benefits
+
+- Separation of business logic and technical concerns.
+- Replaceable infrastructure through interfaces.
+- Independently testable domain logic.
+- Easier maintenance and extension of the application.
+
+## Project structure
+
+```text
 .
-├── .idea
-├── mvnw / mvnw.cmd
+├── mvnw
+├── mvnw.cmd
 ├── pom.xml
-├── src
-│   ├── main
-│   │   ├── java
-│   │   │   └── de
-│   │   │       └── hda
-│   │   │           └── fbi
-│   │   │               └── efussgaengerzone
-│   │   │                   ├── EfussgaengerzoneApplication.java
-│   │   │                   ├── adapter
-│   │   │                   ├── domain
-│   │   │                   │   ├── model
-│   │   │                   │   └── usecase
-│   │   │                   └── views
-│   │   │                       └── dto
-│   │   └── resources
-│   │       ├── static
-│   │       │   ├── css
-│   │       │   └── images 
-│   │       ├── templates
+├── uml/
+├── src/
+│   ├── main/
+│   │   ├── java/de/hda/fbi/efussgaengerzone/
+│   │   │   ├── EfussgaengerzoneApplication.java
+│   │   │   ├── adapter/
+│   │   │   ├── domain/
+│   │   │   │   ├── model/
+│   │   │   │   └── usecase/
+│   │   │   └── views/
+│   │   │       └── dto/
+│   │   └── resources/
+│   │       ├── static/
+│   │       │   ├── css/
+│   │       │   └── images/
+│   │       ├── templates/
 │   │       └── application.yml
-│   └── test
-│       └── java
-│           └── de
-│               └── hda
-│                   └── fbi
-│                       └── efussgaengerzone
-└── target
+│   └── test/java/de/hda/fbi/efussgaengerzone/
+└── target/  (generated by Maven)
 ```
 
-Die einzelnen Dateien und Ordner haben hierbei folgende Aufgaben:
+The package path is retained exactly as required by the Java source. `pom.xml` defines dependencies and build configuration; the Maven Wrapper allows builds without a separately installed Maven distribution. `target/` contains generated compilation and packaging output and should not be committed.
 
-1. `.idea`: Hier speichert vornehmlich IntelliJ seine Projektdateien. Eine Anpassung dieses Ordners ist nicht notwendig.
-   Das Ausgangsprojekt liefert
-   drei [runConfigurations](https://www.jetbrains.com/help/idea/run-debug-configuration.html) zur sofortigen Benutzung,
-   um den Einstieg zu erleichtern.
-1. `mvnw / mvnw.cmd`: Sind jeweils Wrapper für Skripte für Unixoide Betriebssysteme (`mvnw:` MacOs, Linux) und
-   Windows (`mvnw.cmd`) um Maven ohne Installation auf der Konsole ausführen zu können. Ein weiterer Vorteil ist, dass
-   das Projekt hiermit seine genaue Maven Version mitliefert.
-1. `pom.xml`: Dies ist die Konfiguration für das Build Tool Apache Maven. Es enthält Informationen über die verwendeten
-   Libraries und gibt an wie das Projekt kompiliert und paketiert werden soll. Zusätzliche Libraries sind hier
-   einzutragen.
-1. `src`: Bei Maven ist aller Quellcode per Konvention immer unter diesem Ordner zu finden.
-1. `main`: Hier wird Programmcode, genauer Java Dateien, abgelegt.
-1. `java/de/hda/fbi/efussgaengerzone`: Dies ist der Paketpräfix des Projekts. Er wird in Java Programmen mit der selben
-   Ordnerstruktur auf dem Dateisystem abgebildet.
-1. `EfussgaengerzoneApplication.java`: Diese Datei enthält den Einstiegspunkt in das Java Programm.
-1. `adapter/domain/views`: Dies sind weitere Unterpakete die im zweiten Teil dieser Dokumentation erklärt werden.
-1. `resources`: Hier werden zusätzliche Dateien abgelegt die im Code verwendet werden sollen abgelegt. Sie werden beim
-   Paketieren in die resultierende Programmdatei eingebettet. Hinweis: Java Programme werden meist als `.jar`-Datei
-   ausgeliefert. `.jar`-Dateien sind ZIP-Dateien aus Kompiliertem Java (`.class`) und anderen Dateien.
-1. `static`: Hier werden CSS und Bilddateien für die Verwendung im HTML-Frontend abgelegt.
-1. `templates`: Hier werden die HTML Templates abgelegt, welche das Frontend der Applikation bilden. Die Templates
-   werden dynamisch von der Applikation gerendert, wenn ein Nutzer das Frontend aufruft.
-1. `application.yaml`: Diese Datei dient der Konfiguration der Applikation und
-1. `test`: In diesem Teil wird Testcode abgelegt. Bei korrekter Konfiguration werden diese Testfälle automatisch durch
-   Maven in der Test-Phase ausgeführt. Die Dateistruktur folgt hier den Paketen des Quellcodes.
-1. `target`: Enthält den kompilierten Programmcode und nach der Ausführung der _Package_ Phase von Maven auch das
-   Paketierte Programm als `.jar`.
+## DevOps and cloud deployment
 
-## Paketstruktur und Software Architektur
+The documented deployment architecture combines GitLab CI/CD with Docker and AWS. Its purpose is to automate the transition from source changes to deployable container images and a running cloud application.
 
-Das Projekt folgt im Kern
-einer [Hexagonalen Architektur](https://en.wikipedia.org/wiki/Hexagonal_architecture_(software)).
-Die Pakete sind folgendermaßen geschnitten:
+```mermaid
+flowchart LR
+    A[Source code changes] --> B[GitLab CI/CD]
+    B --> C[Build and test]
+    C --> D[Build Docker image]
+    D --> E[Amazon ECR]
+    E --> F[AWS deployment / App Runner]
+    F --> G[Running web application]
+```
 
-1. `domain`: Dieses Paket enthält nur Fachliche Komponenten und Code. Sämtliche technischen Aspekte sind hier über
-   Interfaces abstrahiert. Abhängigkeiten zu technischen Frameworks und Libraries sollten hier vermieden werden.
-   1. `model`: Enthält nur Entitäten und Wertobjekte der Problemdomäne, wieder ohne technische Details. Klassen in
-      diesem Paket sollten von keinem anderen Paket abhängig sein.
-   1. `usecase`: Enthält die fachlichen Anwendungsfälle. Dies ist die Kerngeschäftslogik, die benötigt wird um die
-      Interaktionen des Nutzers abzubilden. Klassen aus diesem Paket sollten nur Klassen aus dem eigenen und dem
-      Paket `model` verwenden.
-1. `adapter`: Enthält allgemeine Implementierungen zu den Abstraktionen (Interfaces oder abstrakte Klassen) aus
-   dem `domain` Paket. Mehrere Implementierungen für die gleichen Abstraktionen sind denkbar um verschiedene technische
-   Umgebungen oder Konfigurationen abzubilden. Abhängigkeiten zu Frameworks und Library's gehören hier hinenin.
-1. `views`: Enthält gesammelt Implementierungen rund um UI (Modelle, Logik und Markup), siehe
-   auch [MVC](https://de.wikipedia.org/wiki/Model_View_Controller). Das Frontend ist eine statische Web-Applikation, die
-   beim Aufruf der `*Controller.java`-Klassen serverseitig mit Daten befüllt wird. Dazu werden die
-   HTML [Mustache Templates](https://mustache.github.io/) aus dem `/src/resources/templates`-Ordner mit Daten aus dem
-   Modell (`views/dto`) gerendert und an den Client ausgeliefert.
+| Stage | Responsibility |
+| --- | --- |
+| Continuous integration | Build and test the application following source changes. |
+| Containerization | Package the application into a Docker image for repeatable execution. |
+| Image registry | Store and version container images in Amazon ECR. |
+| Deployment | Retrieve container images from ECR for the AWS runtime environment. |
+| Operations | Support application availability, monitoring and scaling through the documented cloud architecture. |
 
-Im Kontext von einer Hexagonalen Architektur entspricht das Paket `domain` dem _Application Core_, die Pakete `adapter`
-und `view` sind beide _Adapter_ Pakete. Diese Trennung ermöglicht beispielsweise den Austausch der Persistenzschicht
-durch eine vollwertige Datenbank oder den Austausch des UI Frameworks ohne die fachliche Logik oder Datenmodelle ändern
-zu müssen.
+The original pipeline uses GitLab CI/CD; publishing the source on GitHub does not automatically migrate the pipeline to GitHub Actions. Cloud deployment requires separately configured AWS permissions, registry access and deployment settings. No live endpoint or cloud credentials are included here.
 
-*Hinweis für Studenten:* Eine kurze und daher _sehr_ fortgeschrittene Einführung in das Thema Hexagonale Architekturen
-mit Vorteilen und Parallelen zu anderen Modellen finden
-Sie [hier](https://www.maibornwolff.de/blog/von-schichten-zu-ringen-hexagonale-architekturen-erklaert). Eine etwas
-ausführlicher Erklärung finden Sie als Video [hier](https://www.jug-da.de/2020/06/Hexagonale-Architektur/).
+## Getting started
 
-## Ausführung
+### Prerequisites
 
-Bevor die Anwendung gestartet werden kann, sollte das Terminal geöffnet und einmal der Befehl `./mvnw.cmd clean install`
-(bzw. `./mvnw clean install` auf UNIX-Systemen) ausgeführt werden.
+- JDK 21 according to the technical setup guide (verify against `pom.xml`).
+- Git.
+- An internet connection for the initial Maven dependency download.
+- Docker, only if using the containerized deployment workflow.
 
-Die Anwendung kann durch die mitgelieferte run-debug-Config direkt über die `Run`-Schaltfläche ("grüner Pfeil") in der
-IDE gestartet werden.
+### 1. Clone the project
 
-Falls die Run-Config nicht standardmäßig geladen sein sollte, kann eine neue Run-Config erstellt werden.
-Hierzu sind die folgenden Schritte in IntelliJ auszuführen:
+Clone this repository using the HTTPS URL displayed under **Code** on GitHub, then enter the cloned directory.
 
-1. Run/Debug Configurations -> `Edit Configurations...` auswählen
-2. Unter `Spring Boot` eine neue Run-Config anlegen -> `Add new run configuration...`
-3. Als SDK wird `java 21` ausgewählt und als `Main Class` wird `de.hda.fbi.efussgaengerzone.EfussgaengerzoneApplication`
-   festgelegt.
-4. Bei `Active Profiles` wird `debug` angegeben. Dies sorgt dafür, dass die Applikation mit Beispieldaten befüllt wird.
-5. Anschließend wird das Fenster mit `OK` geschlossen.
-6. Die run-config auswählen und über die `Run`-Schaltfläche ("grüner Pfeil") die Sprint-Anwendung starten.
+```bash
+git clone <repository-url>
+cd <repository-directory>
+```
 
-Nach dem Start der Applikation ist das Frontend unter `http://localhost:8080` erreichbar. Wird die Applikation wie oben
-beschrieben im `debug` Profil gestartet, ist anschließend ein Login im Shop mit folgenden Zugangsdaten möglich:
+### 2. Build the application
 
-Alternative 1 (Shop mit Termindaten):
-Username: `owner@cofee.shop`, Password: `123`
+Windows PowerShell:
 
-Alternative 2 (Shop ohne Termindaten):
-Username: `owner@cigar.shop`, Password: `123`
+```powershell
+.\mvnw.cmd clean install
+```
+
+Linux / macOS:
+
+```bash
+./mvnw clean install
+```
+
+### 3. Start the application with demo data
+
+Windows PowerShell:
+
+```powershell
+.\mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=debug'
+```
+
+Linux / macOS:
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=debug
+```
+
+Alternatively, run `EfussgaengerzoneApplication.java` from a Java IDE with the active Spring profile set to `debug`.
+
+### 4. Open the application
+
+Visit [http://localhost:8080](http://localhost:8080).
+
+The `debug` profile initializes sample data. The original setup documentation provides these local demo accounts:
+
+| Scenario | Username | Password |
+| --- | --- | --- |
+| Shop with appointment data | `owner@cofee.shop` | `123` |
+| Shop without appointment data | `owner@cigar.shop` | `123` |
+
+**Security:** These are local demonstration credentials only. Do not expose the debug profile or these credentials in a public deployment.
+
+## Testing and build
+
+Maven runs configured tests during the build lifecycle. Run the test phase independently with:
+
+```powershell
+.\mvnw.cmd test
+```
+
+On Linux / macOS:
+
+```bash
+./mvnw test
+```
+
+To package the application, run `./mvnw clean package` (or `.\mvnw.cmd clean package` on Windows). Generated build artifacts are stored in `target/`.
+
+Relevant functional scenarios include owner authentication, shop configuration, booking availability, appointment duration, appointment filtering and domain use cases. These are suggested verification areas, not a claim of measured test coverage.
+
+## Extensibility
+
+The separation of domain, views and adapters provides a foundation for future changes, such as replacing persistence implementations, introducing new communication providers, adding presentation clients or expanding reporting. These are architectural possibilities rather than claims of existing features.
+
+## Contributors
+
+- Yannik Lenz
+- Nabil Chammaa
+- Frank Lionel Demanou
+
