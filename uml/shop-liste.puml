@@ -1,0 +1,95 @@
+@startuml
+
+actor User
+participant "ShopListController" as Controller
+participant "ShopBrowsing" as Browse
+participant "ShopRepository" as Repository
+participant "ShopDto" as Dto
+participant "ModelAndView" as ModelAndView
+
+title Detailed Shop List Interaction
+
+User -> Controller: GET /?searchText=...
+activate Controller
+
+Controller -> Controller: Parse searchText into words and tags
+
+group Search with Query
+
+    Controller -> Browse: findShopsByQuery(words, tags)
+    activate Browse
+
+    Browse -> Repository: findPredicate(predicate)
+    activate Repository
+
+    Repository --> Browse: Set<Shop>
+    deactivate Repository
+
+    alt Shops Found
+        Browse --> Controller: Set<Shop> [not empty]
+
+        Controller -> Dto: fromShops(shops)
+        activate Dto
+        Dto --> Controller: List<ShopDto>
+        deactivate Dto
+
+        Controller -> ModelAndView: new ModelAndView("shopList", "model", ListViewModel)
+        activate ModelAndView
+        ModelAndView --> Controller
+        deactivate ModelAndView
+
+        Controller --> User: HTML Page (shopList with results)
+
+    else No Shops Found
+        Browse --> Controller: Set<Shop> [empty]
+        deactivate Browse
+
+        Controller -> Dto: fromShops(emptySet)
+        activate Dto
+        Dto --> Controller: List<ShopDto> [empty]
+        deactivate Dto
+
+        Controller -> ModelAndView: new ModelAndView("shopList", "model", ListViewModel(emptyList, searchText))
+        activate ModelAndView
+        ModelAndView --> Controller
+        deactivate ModelAndView
+
+        Controller --> User: HTML Page (empty shopList)
+        deactivate Controller
+    end
+
+end
+
+group View All Shops (no query)
+
+    User -> Controller: GET /
+    activate Controller
+
+    Controller -> Browse: findAll()
+    activate Browse
+
+    Browse -> Repository: findAll()
+    activate Repository
+
+    Repository --> Browse: Set<Shop>
+    deactivate Repository
+
+    Browse --> Controller: Set<Shop>
+    deactivate Browse
+
+    Controller -> Dto: fromShops(shops)
+    activate Dto
+    Dto --> Controller: List<ShopDto>
+    deactivate Dto
+
+    Controller -> ModelAndView: new ModelAndView("shopList", "model", ListViewModel)
+    activate ModelAndView
+    ModelAndView --> Controller
+    deactivate ModelAndView
+
+    Controller --> User: HTML Page (shopList with all shops)
+    deactivate Controller
+
+end
+
+@enduml

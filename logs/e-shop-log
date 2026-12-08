@@ -1,0 +1,294 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.0.0)
+
+2025-07-04T08:57:17.542+02:00  INFO 15856 --- [  restartedMain] d.h.f.e.EfussgaengerzoneApplication      : Starting EfussgaengerzoneApplication using Java 21.0.7 with PID 15856 (C:\Users\yanni\OneDrive\Desktop\SE_Praktikum\ss25_se_fr_grp02\target\classes started by yanni in C:\Users\yanni\OneDrive\Desktop\SE_Praktikum\ss25_se_fr_grp02)
+2025-07-04T08:57:17.549+02:00  INFO 15856 --- [  restartedMain] d.h.f.e.EfussgaengerzoneApplication      : The following 1 profile is active: "debug"
+2025-07-04T08:57:17.663+02:00  INFO 15856 --- [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-07-04T08:57:17.663+02:00  INFO 15856 --- [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-07-04T08:57:20.612+02:00  INFO 15856 --- [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2025-07-04T08:57:20.635+02:00  INFO 15856 --- [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-07-04T08:57:20.635+02:00  INFO 15856 --- [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2025-07-04T08:57:20.754+02:00  INFO 15856 --- [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-07-04T08:57:20.754+02:00  INFO 15856 --- [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3089 ms
+2025-07-04T08:57:22.152+02:00  INFO 15856 --- [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-07-04T08:57:22.167+02:00  INFO 15856 --- [  restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint(s) beneath base path '/actuator'
+2025-07-04T08:57:22.295+02:00  INFO 15856 --- [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2025-07-04T08:57:22.317+02:00  INFO 15856 --- [  restartedMain] d.h.f.e.EfussgaengerzoneApplication      : Started EfussgaengerzoneApplication in 5.675 seconds (process running for 7.261)
+2025-07-04T08:57:22.891+02:00  INFO 15856 --- [)-192.168.160.1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-07-04T08:57:22.894+02:00  INFO 15856 --- [)-192.168.160.1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-07-04T08:57:22.894+02:00  INFO 15856 --- [)-192.168.160.1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2025-07-04T08:57:23.882+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop2
+2025-07-04T08:57:23.882+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.d.usecase.OwnerRegistration      : Owner not found for email: owner@coffee.shop2
+2025-07-04T08:57:23.882+02:00 ERROR 15856 --- [nio-8080-exec-1] d.h.f.e.v.c.ExceptionHandlerController   : Unhandled exception occurred
+
+java.lang.NullPointerException: Cannot invoke "de.hda.fbi.efussgaengerzone.domain.model.owner.Owner.email()" because "owner" is null
+	at de.hda.fbi.efussgaengerzone.views.controller.OwnerController.ownerEditShopView(OwnerController.java:142) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:207) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:152) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:884) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:797) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1080) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:973) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1003) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:895) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:705) ~[tomcat-embed-core-10.1.1.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:880) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:814) ~[tomcat-embed-core-10.1.1.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:223) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53) ~[tomcat-embed-websocket-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:109) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:197) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:97) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:542) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:119) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:92) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:78) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:357) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:400) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:65) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:861) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1739) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2025-07-04T08:57:23.914+02:00  WARN 15856 --- [nio-8080-exec-1] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [java.lang.NullPointerException: Cannot invoke "de.hda.fbi.efussgaengerzone.domain.model.owner.Owner.email()" because "owner" is null]
+2025-07-04T08:57:28.583+02:00  INFO 15856 --- [nio-8080-exec-8] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop2
+2025-07-04T08:57:28.583+02:00  INFO 15856 --- [nio-8080-exec-8] d.h.f.e.d.usecase.OwnerRegistration      : Owner not found for email: owner@coffee.shop2
+2025-07-04T08:57:28.589+02:00 ERROR 15856 --- [nio-8080-exec-8] d.h.f.e.v.c.ExceptionHandlerController   : Unhandled exception occurred
+
+java.lang.NullPointerException: Cannot invoke "de.hda.fbi.efussgaengerzone.domain.model.owner.Owner.email()" because "owner" is null
+	at de.hda.fbi.efussgaengerzone.views.controller.OwnerController.ownerView(OwnerController.java:73) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:207) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:152) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:884) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:797) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1080) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:973) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1003) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:895) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:705) ~[tomcat-embed-core-10.1.1.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:880) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:814) ~[tomcat-embed-core-10.1.1.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:223) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53) ~[tomcat-embed-websocket-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:109) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:197) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:97) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:542) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:119) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:92) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:78) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:357) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:400) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:65) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:861) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1739) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2025-07-04T08:57:28.599+02:00  WARN 15856 --- [nio-8080-exec-8] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [java.lang.NullPointerException: Cannot invoke "de.hda.fbi.efussgaengerzone.domain.model.owner.Owner.email()" because "owner" is null]
+2025-07-04T08:57:30.826+02:00  INFO 15856 --- [nio-8080-exec-4] d.h.f.e.domain.usecase.ShopBrowsing      : Finding all shops.
+2025-07-04T08:57:34.051+02:00  INFO 15856 --- [nio-8080-exec-5] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for id b90fb99f-9229-4478-8238-47dbeaff0d3e
+2025-07-04T08:57:34.051+02:00  INFO 15856 --- [nio-8080-exec-5] d.h.f.e.domain.usecase.ShopBrowsing      : Shop found for ID: b90fb99f-9229-4478-8238-47dbeaff0d3e.
+2025-07-04T08:57:38.952+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop2
+2025-07-04T08:57:38.952+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.d.usecase.OwnerRegistration      : Owner not found for email: owner@coffee.shop2
+2025-07-04T08:57:38.952+02:00 ERROR 15856 --- [nio-8080-exec-1] d.h.f.e.v.c.ExceptionHandlerController   : Unhandled exception occurred
+
+java.lang.NullPointerException: Cannot invoke "de.hda.fbi.efussgaengerzone.domain.model.owner.Owner.email()" because "owner" is null
+	at de.hda.fbi.efussgaengerzone.views.controller.OwnerController.ownerView(OwnerController.java:73) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:207) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:152) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:884) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:797) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1080) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:973) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1003) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:895) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:705) ~[tomcat-embed-core-10.1.1.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:880) ~[spring-webmvc-6.0.2.jar:6.0.2]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:814) ~[tomcat-embed-core-10.1.1.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:223) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53) ~[tomcat-embed-websocket-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:109) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.2.jar:6.0.2]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:197) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:97) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:542) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:119) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:92) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:78) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:357) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:400) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:65) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:861) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1739) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61) ~[tomcat-embed-core-10.1.1.jar:10.1.1]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2025-07-04T08:57:38.955+02:00  WARN 15856 --- [nio-8080-exec-1] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [java.lang.NullPointerException: Cannot invoke "de.hda.fbi.efussgaengerzone.domain.model.owner.Owner.email()" because "owner" is null]
+2025-07-04T08:57:42.957+02:00  INFO 15856 --- [io-8080-exec-10] d.h.f.e.domain.usecase.ShopBrowsing      : Finding all shops.
+2025-07-04T08:57:49.100+02:00  INFO 15856 --- [nio-8080-exec-5] d.h.f.e.d.usecase.OwnerRegistration      : Login successful for user owner@coffee.shop
+2025-07-04T08:57:49.117+02:00  INFO 15856 --- [nio-8080-exec-9] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop
+2025-07-04T08:57:49.121+02:00  INFO 15856 --- [nio-8080-exec-9] d.h.f.e.d.usecase.OwnerRegistration      : Owner found: owner@coffee.shop
+2025-07-04T08:57:49.121+02:00  INFO 15856 --- [nio-8080-exec-9] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for owner owner@coffee.shop
+2025-07-04T08:57:49.123+02:00  INFO 15856 --- [nio-8080-exec-9] d.h.f.e.domain.usecase.ShopBrowsing      : Found 1 shops for owner owner@coffee.shop. Returning first one.
+2025-07-04T08:57:49.129+02:00  INFO 15856 --- [nio-8080-exec-9] d.h.f.e.domain.usecase.Reporting         : Generating shop report for shop ID: b90fb99f-9229-4478-8238-47dbeaff0d3e
+2025-07-04T08:57:49.129+02:00  INFO 15856 --- [nio-8080-exec-9] d.h.f.e.domain.usecase.Reporting         : Processing 7 appointments for report generation.
+2025-07-04T08:57:49.129+02:00  INFO 15856 --- [nio-8080-exec-9] d.h.f.e.domain.usecase.Reporting         : The most popular video messenger SKYPE is being used by 4 people.
+2025-07-04T08:57:52.335+02:00  INFO 15856 --- [nio-8080-exec-4] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop
+2025-07-04T08:57:52.337+02:00  INFO 15856 --- [nio-8080-exec-4] d.h.f.e.d.usecase.OwnerRegistration      : Owner found: owner@coffee.shop
+2025-07-04T08:57:52.339+02:00  INFO 15856 --- [nio-8080-exec-4] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for owner owner@coffee.shop
+2025-07-04T08:57:52.339+02:00  INFO 15856 --- [nio-8080-exec-4] d.h.f.e.domain.usecase.ShopBrowsing      : Found 1 shops for owner owner@coffee.shop. Returning first one.
+2025-07-04T08:58:07.569+02:00  INFO 15856 --- [nio-8080-exec-5] d.h.f.e.domain.usecase.ShopBrowsing      : Finding all shops.
+2025-07-04T08:58:09.908+02:00  INFO 15856 --- [nio-8080-exec-3] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for id b90fb99f-9229-4478-8238-47dbeaff0d3e
+2025-07-04T08:58:09.908+02:00  INFO 15856 --- [nio-8080-exec-3] d.h.f.e.domain.usecase.ShopBrowsing      : Shop found for ID: b90fb99f-9229-4478-8238-47dbeaff0d3e.
+2025-07-04T08:58:14.095+02:00  INFO 15856 --- [nio-8080-exec-6] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for id b90fb99f-9229-4478-8238-47dbeaff0d3e
+2025-07-04T08:58:14.095+02:00  INFO 15856 --- [nio-8080-exec-6] d.h.f.e.domain.usecase.ShopBrowsing      : Shop found for ID: b90fb99f-9229-4478-8238-47dbeaff0d3e.
+2025-07-04T08:58:41.843+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop
+2025-07-04T08:58:41.844+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.d.usecase.OwnerRegistration      : Owner found: owner@coffee.shop
+2025-07-04T08:58:41.844+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for owner owner@coffee.shop
+2025-07-04T08:58:41.845+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.domain.usecase.ShopBrowsing      : Found 1 shops for owner owner@coffee.shop. Returning first one.
+2025-07-04T08:58:41.845+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.domain.usecase.Reporting         : Generating shop report for shop ID: b90fb99f-9229-4478-8238-47dbeaff0d3e
+2025-07-04T08:58:41.845+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.domain.usecase.Reporting         : Processing 7 appointments for report generation.
+2025-07-04T08:58:41.847+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.domain.usecase.Reporting         : The most popular video messenger SKYPE is being used by 4 people.
+2025-07-04T08:58:43.929+02:00  INFO 15856 --- [nio-8080-exec-4] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop
+2025-07-04T08:58:43.929+02:00  INFO 15856 --- [nio-8080-exec-4] d.h.f.e.d.usecase.OwnerRegistration      : Owner found: owner@coffee.shop
+2025-07-04T08:58:43.929+02:00  INFO 15856 --- [nio-8080-exec-4] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for owner owner@coffee.shop
+2025-07-04T08:58:43.929+02:00  INFO 15856 --- [nio-8080-exec-4] d.h.f.e.domain.usecase.ShopBrowsing      : Found 1 shops for owner owner@coffee.shop. Returning first one.
+2025-07-04T08:59:12.673+02:00  INFO 15856 --- [nio-8080-exec-8] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop
+2025-07-04T08:59:12.673+02:00  INFO 15856 --- [nio-8080-exec-8] d.h.f.e.d.usecase.OwnerRegistration      : Owner found: owner@coffee.shop
+2025-07-04T08:59:12.673+02:00  INFO 15856 --- [nio-8080-exec-8] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for owner owner@coffee.shop
+2025-07-04T08:59:12.673+02:00  INFO 15856 --- [nio-8080-exec-8] d.h.f.e.domain.usecase.ShopBrowsing      : Found 1 shops for owner owner@coffee.shop. Returning first one.
+2025-07-04T08:59:12.673+02:00  INFO 15856 --- [nio-8080-exec-8] d.h.f.e.domain.usecase.Reporting         : Generating shop report for shop ID: b90fb99f-9229-4478-8238-47dbeaff0d3e
+2025-07-04T08:59:12.673+02:00  INFO 15856 --- [nio-8080-exec-8] d.h.f.e.domain.usecase.Reporting         : Processing 7 appointments for report generation.
+2025-07-04T08:59:12.673+02:00  INFO 15856 --- [nio-8080-exec-8] d.h.f.e.domain.usecase.Reporting         : The most popular video messenger SKYPE is being used by 4 people.
+2025-07-04T08:59:17.496+02:00  INFO 15856 --- [io-8080-exec-10] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop
+2025-07-04T08:59:17.496+02:00  INFO 15856 --- [io-8080-exec-10] d.h.f.e.d.usecase.OwnerRegistration      : Owner found: owner@coffee.shop
+2025-07-04T08:59:17.496+02:00  INFO 15856 --- [io-8080-exec-10] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for owner owner@coffee.shop
+2025-07-04T08:59:17.496+02:00  INFO 15856 --- [io-8080-exec-10] d.h.f.e.domain.usecase.ShopBrowsing      : Found 1 shops for owner owner@coffee.shop. Returning first one.
+2025-07-04T08:59:24.885+02:00  INFO 15856 --- [nio-8080-exec-2] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop
+2025-07-04T08:59:24.885+02:00  INFO 15856 --- [nio-8080-exec-2] d.h.f.e.d.usecase.OwnerRegistration      : Owner found: owner@coffee.shop
+2025-07-04T08:59:24.885+02:00  INFO 15856 --- [nio-8080-exec-2] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for owner owner@coffee.shop
+2025-07-04T08:59:24.885+02:00  INFO 15856 --- [nio-8080-exec-2] d.h.f.e.domain.usecase.ShopBrowsing      : Found 1 shops for owner owner@coffee.shop. Returning first one.
+2025-07-04T08:59:24.893+02:00  INFO 15856 --- [nio-8080-exec-2] d.h.f.e.domain.usecase.Reporting         : Generating shop report for shop ID: b90fb99f-9229-4478-8238-47dbeaff0d3e
+2025-07-04T08:59:24.893+02:00  INFO 15856 --- [nio-8080-exec-2] d.h.f.e.domain.usecase.Reporting         : Processing 7 appointments for report generation.
+2025-07-04T08:59:24.893+02:00  INFO 15856 --- [nio-8080-exec-2] d.h.f.e.domain.usecase.Reporting         : The most popular video messenger SKYPE is being used by 4 people.
+2025-07-04T08:59:29.030+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.domain.usecase.ShopBrowsing      : Finding all shops.
+2025-07-04T08:59:31.176+02:00  INFO 15856 --- [nio-8080-exec-4] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for id b90fb99f-9229-4478-8238-47dbeaff0d3e
+2025-07-04T08:59:31.176+02:00  INFO 15856 --- [nio-8080-exec-4] d.h.f.e.domain.usecase.ShopBrowsing      : Shop found for ID: b90fb99f-9229-4478-8238-47dbeaff0d3e.
+2025-07-04T08:59:44.419+02:00  INFO 15856 --- [nio-8080-exec-5] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for id b90fb99f-9229-4478-8238-47dbeaff0d3e
+2025-07-04T08:59:44.420+02:00  INFO 15856 --- [nio-8080-exec-5] d.h.f.e.domain.usecase.ShopBrowsing      : Shop found for ID: b90fb99f-9229-4478-8238-47dbeaff0d3e.
+2025-07-04T09:00:04.816+02:00  INFO 15856 --- [io-8080-exec-10] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop
+2025-07-04T09:00:04.816+02:00  INFO 15856 --- [io-8080-exec-10] d.h.f.e.d.usecase.OwnerRegistration      : Owner found: owner@coffee.shop
+2025-07-04T09:00:04.816+02:00  INFO 15856 --- [io-8080-exec-10] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for owner owner@coffee.shop
+2025-07-04T09:00:04.816+02:00  INFO 15856 --- [io-8080-exec-10] d.h.f.e.domain.usecase.ShopBrowsing      : Found 1 shops for owner owner@coffee.shop. Returning first one.
+2025-07-04T09:00:04.816+02:00  INFO 15856 --- [io-8080-exec-10] d.h.f.e.domain.usecase.Reporting         : Generating shop report for shop ID: b90fb99f-9229-4478-8238-47dbeaff0d3e
+2025-07-04T09:00:04.816+02:00  INFO 15856 --- [io-8080-exec-10] d.h.f.e.domain.usecase.Reporting         : Processing 7 appointments for report generation.
+2025-07-04T09:00:04.816+02:00  INFO 15856 --- [io-8080-exec-10] d.h.f.e.domain.usecase.Reporting         : The most popular video messenger SKYPE is being used by 4 people.
+2025-07-04T09:00:07.174+02:00  INFO 15856 --- [nio-8080-exec-2] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop
+2025-07-04T09:00:07.174+02:00  INFO 15856 --- [nio-8080-exec-2] d.h.f.e.d.usecase.OwnerRegistration      : Owner found: owner@coffee.shop
+2025-07-04T09:00:07.174+02:00  INFO 15856 --- [nio-8080-exec-2] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for owner owner@coffee.shop
+2025-07-04T09:00:07.174+02:00  INFO 15856 --- [nio-8080-exec-2] d.h.f.e.domain.usecase.ShopBrowsing      : Found 1 shops for owner owner@coffee.shop. Returning first one.
+2025-07-04T09:00:17.956+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop
+2025-07-04T09:00:17.956+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.d.usecase.OwnerRegistration      : Owner found: owner@coffee.shop
+2025-07-04T09:00:17.956+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for owner owner@coffee.shop
+2025-07-04T09:00:17.956+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.domain.usecase.ShopBrowsing      : Found 1 shops for owner owner@coffee.shop. Returning first one.
+2025-07-04T09:00:17.956+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.domain.usecase.Reporting         : Generating shop report for shop ID: b90fb99f-9229-4478-8238-47dbeaff0d3e
+2025-07-04T09:00:17.956+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.domain.usecase.Reporting         : Processing 7 appointments for report generation.
+2025-07-04T09:00:17.958+02:00  INFO 15856 --- [nio-8080-exec-1] d.h.f.e.domain.usecase.Reporting         : The most popular video messenger SKYPE is being used by 4 people.
+2025-07-04T09:00:22.780+02:00  INFO 15856 --- [nio-8080-exec-4] d.h.f.e.domain.usecase.ShopBrowsing      : Finding all shops.
+2025-07-04T09:00:26.202+02:00  INFO 15856 --- [nio-8080-exec-5] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for id b90fb99f-9229-4478-8238-47dbeaff0d3e
+2025-07-04T09:00:26.202+02:00  INFO 15856 --- [nio-8080-exec-5] d.h.f.e.domain.usecase.ShopBrowsing      : Shop found for ID: b90fb99f-9229-4478-8238-47dbeaff0d3e.
+2025-07-04T09:00:29.510+02:00  INFO 15856 --- [nio-8080-exec-3] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for id b90fb99f-9229-4478-8238-47dbeaff0d3e
+2025-07-04T09:00:29.510+02:00  INFO 15856 --- [nio-8080-exec-3] d.h.f.e.domain.usecase.ShopBrowsing      : Shop found for ID: b90fb99f-9229-4478-8238-47dbeaff0d3e.
+2025-07-04T09:00:45.621+02:00  INFO 15856 --- [nio-8080-exec-6] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop
+2025-07-04T09:00:45.623+02:00  INFO 15856 --- [nio-8080-exec-6] d.h.f.e.d.usecase.OwnerRegistration      : Owner found: owner@coffee.shop
+2025-07-04T09:00:45.623+02:00  INFO 15856 --- [nio-8080-exec-6] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for owner owner@coffee.shop
+2025-07-04T09:00:45.623+02:00  INFO 15856 --- [nio-8080-exec-6] d.h.f.e.domain.usecase.ShopBrowsing      : Found 1 shops for owner owner@coffee.shop. Returning first one.
+2025-07-04T09:00:45.623+02:00  INFO 15856 --- [nio-8080-exec-6] d.h.f.e.domain.usecase.Reporting         : Generating shop report for shop ID: b90fb99f-9229-4478-8238-47dbeaff0d3e
+2025-07-04T09:00:45.623+02:00  INFO 15856 --- [nio-8080-exec-6] d.h.f.e.domain.usecase.Reporting         : Processing 7 appointments for report generation.
+2025-07-04T09:00:45.623+02:00  INFO 15856 --- [nio-8080-exec-6] d.h.f.e.domain.usecase.Reporting         : The most popular video messenger SKYPE is being used by 4 people.
+2025-07-04T09:00:47.349+02:00  INFO 15856 --- [nio-8080-exec-9] d.h.f.e.d.usecase.OwnerRegistration      : Looking up owner owner@coffee.shop
+2025-07-04T09:00:47.349+02:00  INFO 15856 --- [nio-8080-exec-9] d.h.f.e.d.usecase.OwnerRegistration      : Owner found: owner@coffee.shop
+2025-07-04T09:00:47.349+02:00  INFO 15856 --- [nio-8080-exec-9] d.h.f.e.domain.usecase.ShopBrowsing      : Looking up shop for owner owner@coffee.shop
+2025-07-04T09:00:47.349+02:00  INFO 15856 --- [nio-8080-exec-9] d.h.f.e.domain.usecase.ShopBrowsing      : Found 1 shops for owner owner@coffee.shop. Returning first one.

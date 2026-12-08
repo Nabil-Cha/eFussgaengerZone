@@ -1,0 +1,90 @@
+@startuml
+
+actor Owner
+
+participant "RegisterShopController" as Controller
+participant "OwnerRegistration" as Reg
+participant "SecurePasswordValidator" as PwValidator
+participant "OwnerRepository" as OwnerRepo
+participant "ShopOrganization" as ShopOrg
+participant "ShopRepository" as ShopRepo
+participant "ModelAndView" as View
+
+group 1. Display Registration Form
+    Owner -> Controller: GET /registration
+    activate Controller
+    Controller -> View: new ModelAndView("registerShop", "model", new RegistrationViewModel())
+    activate View
+    View --> Controller
+    deactivate View
+    Controller --> Owner: HTML Page (registerShop)
+    deactivate Controller
+end
+
+group 2. Submit Registration Form
+    Owner -> Controller: POST /registration\n(account & shop details)
+    activate Controller
+
+    Controller -> Reg: register(new Owner(...))
+    activate Reg
+
+    Reg -> OwnerRepo: find(email)
+    activate OwnerRepo
+    OwnerRepo --> Reg: Owner
+    deactivate OwnerRepo
+
+    Reg -> PwValidator: isPasswordSecure(password)
+    activate PwValidator
+
+    alt  Successful Registration Path
+        PwValidator --> Reg: true
+        deactivate PwValidator
+
+        Reg -> OwnerRepo: save(owner)
+        activate OwnerRepo
+        OwnerRepo --> Reg
+        deactivate OwnerRepo
+
+        Reg --> Controller: registeredOwner
+        deactivate Reg
+
+        Controller -> Controller: Create Shop object from params
+
+        Controller -> ShopOrg: createShop(shop)
+        activate ShopOrg
+
+        ShopOrg -> ShopRepo: save(shop)
+        activate ShopRepo
+        ShopRepo --> ShopOrg
+        deactivate ShopRepo
+
+        ShopOrg --> Controller
+        deactivate ShopOrg
+
+        Controller -> View: new ModelAndView("registerShopSuccess")
+        activate View
+        View --> Controller
+        deactivate View
+
+        Controller --> Owner: HTTP 200 / HTML Page (registerShopSuccess)
+        deactivate Controller
+
+    else Failure Path (Insecure Password)
+        PwValidator --> Reg: false
+        deactivate PwValidator
+
+        Reg --> Controller: **throws** InsecurePasswordException
+        deactivate Reg
+
+        Controller -> Controller: Catches InsecurePasswordException
+
+        Controller -> View: registrationView().addObject("passwordError", true)
+        activate View
+        View --> Controller
+        deactivate View
+
+        Controller --> Owner: HTTP 200 / HTML Page (registerShop with password error)
+        deactivate Controller
+    end
+end
+@enduml

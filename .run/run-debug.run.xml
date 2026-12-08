@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="run-debug" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <option name="ACTIVE_PROFILES" value="debug" />
+    <output_file path="C:\Users\yanni\OneDrive\Desktop\SE_Praktikum\ss25_se_fr_grp02\logs\e-shop-log" is_save="true" />
+    <module name="efussgaengerzone" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="de.hda.fbi.efussgaengerzone.EfussgaengerzoneApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
